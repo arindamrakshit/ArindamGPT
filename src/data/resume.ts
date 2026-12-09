@@ -47,7 +47,7 @@ export const RESUME_DATA = {
   phone: "+91 8927117355",
   email: "arindam.rakshit2003@gmail.com",
   linkedinUrl: "", // Provided only when supplied
-  githubUrl: "", // Provided only when supplied
+  githubUrl: "https://github.com/arindamrakshit",
   resumePath: "/Arindam_Rakshit_Resume.pdf",
   profilePhoto: "/images/profile.jpg",
   summary:
