@@ -6,7 +6,6 @@ import {
   Send,
   Sparkles,
   User,
-  Bot,
   ArrowUpRight,
   RotateCcw,
   Code2,
@@ -46,6 +45,50 @@ interface ChatInterfaceProps {
   error: string | null;
   onSendMessage: (text: string) => void;
   onClearChat: () => void;
+}
+
+function AiAvatar({ isThinking = false }: { isThinking?: boolean }) {
+  return (
+    <div className="relative w-8 h-8 shrink-0 mt-0.5 flex items-center justify-center">
+      {/* Animated glowing aura */}
+      <motion.span
+        animate={{
+          scale: isThinking ? [1, 1.35, 1] : [1, 1.15, 1],
+          opacity: isThinking ? [0.55, 0.9, 0.55] : [0.35, 0.6, 0.35],
+        }}
+        transition={{
+          duration: isThinking ? 1.2 : 2.8,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute inset-0 rounded-xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 blur-[5px]"
+      />
+      {/* Core badge */}
+      <div className="relative w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 flex items-center justify-center text-white shadow-md ring-1 ring-white/25">
+        <motion.svg
+          viewBox="0 0 24 24"
+          className="w-4 h-4"
+          fill="none"
+          animate={{
+            rotate: isThinking ? 360 : [0, 8, -8, 0],
+            scale: isThinking ? [1, 1.12, 1] : 1,
+          }}
+          transition={{
+            duration: isThinking ? 1.8 : 4,
+            repeat: Infinity,
+            ease: isThinking ? "linear" : "easeInOut",
+          }}
+        >
+          {/* Modern 4-point AI star + neural orbit */}
+          <path
+            d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
+            fill="currentColor"
+          />
+          <circle cx="19" cy="5" r="1.5" fill="#67e8f9" />
+        </motion.svg>
+      </div>
+    </div>
+  );
 }
 
 function FormattedMessage({ content }: { content: string }) {
@@ -274,11 +317,7 @@ export default function ChatInterface({
                       msg.role === "user" ? "justify-end" : "justify-start"
                     }`}
                   >
-                    {msg.role === "assistant" && (
-                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-sm">
-                        <Bot className="w-4 h-4" />
-                      </div>
-                    )}
+                    {msg.role === "assistant" && <AiAvatar />}
 
                     <div
                       className={`max-w-[85%] sm:max-w-[78%] rounded-2xl px-4 py-3 ${
@@ -315,9 +354,7 @@ export default function ChatInterface({
                 animate={{ opacity: 1 }}
                 className="flex gap-3 sm:gap-4 justify-start"
               >
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shrink-0">
-                  <Bot className="w-4 h-4" />
-                </div>
+                <AiAvatar isThinking />
                 <div className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-bl-sm px-4 py-3.5 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-blue-500 animate-bounce [animation-delay:-0.3s]" />
                   <span className="w-2 h-2 rounded-full bg-blue-500 animate-bounce [animation-delay:-0.15s]" />
