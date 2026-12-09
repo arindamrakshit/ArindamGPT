@@ -92,38 +92,65 @@ export default function TimelineSection() {
 
       {/* Certifications & Achievements */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-3">
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.15 }}
+          whileHover={{ y: -4, scale: 1.01 }}
+          className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 backdrop-blur-sm hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/10 transition-all space-y-3"
+        >
           <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-emerald-500" />
+            <Award className="w-5 h-5 text-emerald-500 animate-pulse" />
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               Certifications
             </h3>
           </div>
           <div className="space-y-3">
-            {RESUME_DATA.certifications.map((cert) => (
-              <div key={cert.title} className="text-sm border-b border-slate-100 dark:border-slate-800 pb-2.5 last:border-0 last:pb-0">
+            {RESUME_DATA.certifications.map((cert, cIdx) => (
+              <motion.div
+                key={cert.title}
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.2 + cIdx * 0.08 }}
+                whileHover={{ x: 4 }}
+                className="text-sm border-b border-slate-100 dark:border-slate-800 pb-2.5 last:border-0 last:pb-0"
+              >
                 <p className="font-medium text-slate-900 dark:text-white">{cert.title}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {cert.issuer} • {cert.date}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
-        <section className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-3">
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.25 }}
+          whileHover={{ y: -4, scale: 1.01 }}
+          className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 backdrop-blur-sm hover:border-amber-500/50 hover:shadow-lg hover:shadow-amber-500/10 transition-all space-y-3"
+        >
           <div className="flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-amber-500" />
+            <Trophy className="w-5 h-5 text-amber-500 animate-pulse" />
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               Achievements &amp; Activities
             </h3>
           </div>
           <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
             {RESUME_DATA.achievements.map((ach, i) => (
-              <li key={i}>{ach}</li>
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.3 + i * 0.08 }}
+                whileHover={{ x: 4 }}
+              >
+                {ach}
+              </motion.li>
             ))}
           </ul>
-        </section>
+        </motion.section>
       </div>
     </div>
   );
