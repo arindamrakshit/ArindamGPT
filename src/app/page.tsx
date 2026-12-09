@@ -12,7 +12,6 @@ import {
   Phone,
   Sun,
   Moon,
-  Menu,
   X,
   Sparkles,
   MapPin,
@@ -30,7 +29,7 @@ type ActiveTab = "chat" | "projects" | "skills" | "timeline";
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("chat");
   const [isDark, setIsDark] = useState(true);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -124,8 +123,9 @@ export default function HomePage() {
             </span>
           </div>
           <button
-            onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            onClick={() => setSidebarOpen(false)}
+            className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            aria-label="Close sidebar"
           >
             <X className="w-5 h-5" />
           </button>
@@ -140,7 +140,7 @@ export default function HomePage() {
           onClick={() => {
             setActiveTab("chat");
             handleClearChat();
-            setMobileMenuOpen(false);
+            setSidebarOpen(false);
           }}
           className="w-full text-left p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 hover:border-blue-500/40 hover:shadow-md hover:shadow-blue-500/10 transition-all space-y-3 cursor-pointer"
         >
@@ -180,7 +180,7 @@ export default function HomePage() {
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   setActiveTab(item.id);
-                  setMobileMenuOpen(false);
+                  setSidebarOpen(false);
                 }}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   active
@@ -207,7 +207,7 @@ export default function HomePage() {
                 whileHover={{ x: 3 }}
                 onClick={() => {
                   handleSendMessage(q);
-                  setMobileMenuOpen(false);
+                  setSidebarOpen(false);
                 }}
                 className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-colors text-left"
               >
@@ -247,7 +247,7 @@ export default function HomePage() {
               if (!RESUME_DATA.linkedinUrl) {
                 e.preventDefault();
                 handleSendMessage("How can I contact him?");
-                setMobileMenuOpen(false);
+                setSidebarOpen(false);
               }
             }}
             className="flex items-center justify-center p-2.5 rounded-xl bg-gradient-to-br from-[#0A66C2] to-[#004182] text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/40 transition-shadow"
@@ -268,7 +268,7 @@ export default function HomePage() {
               if (!RESUME_DATA.githubUrl) {
                 e.preventDefault();
                 handleSendMessage("Tell me about his BidX project.");
-                setMobileMenuOpen(false);
+                setSidebarOpen(false);
               }
             }}
             className="flex items-center justify-center p-2.5 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 dark:from-slate-700 dark:to-slate-900 text-white shadow-md shadow-slate-500/20 hover:shadow-lg hover:shadow-slate-500/35 transition-shadow"
@@ -305,36 +305,63 @@ export default function HomePage() {
   return (
     <div className="relative flex h-screen overflow-hidden bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100">
       <TechBackground />
-      {/* Desktop Sidebar */}
-      <aside className="relative z-10 hidden lg:block w-72 shrink-0 border-r border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#0b101b]/80 backdrop-blur-md">
-        <SidebarContent />
-      </aside>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <aside className="relative w-72 max-w-[85vw] h-full bg-white dark:bg-[#0b101b] border-r border-slate-200 dark:border-slate-800 z-10">
-            <SidebarContent />
-          </aside>
-        </div>
-      )}
+      {/* Slide-out Sidebar Drawer (Desktop & Mobile) */}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <div className="fixed inset-0 z-50 flex">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/55 backdrop-blur-xs"
+              onClick={() => setSidebarOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              className="relative w-72 max-w-[85vw] h-full bg-white/95 dark:bg-[#0b101b]/95 backdrop-blur-xl border-r border-slate-200 dark:border-slate-800 z-10 shadow-2xl"
+            >
+              <SidebarContent />
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0 h-full">
+      <div className="relative z-10 flex-1 flex flex-col min-w-0 h-full">
         {/* Top Bar */}
         <header className="h-14 shrink-0 border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-6 flex items-center justify-between bg-white/80 dark:bg-[#090d16]/80 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-              aria-label="Open menu"
+            {/* Animated 3-Line Hamburger Menu Button */}
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
+              onClick={() => setSidebarOpen((prev) => !prev)}
+              className="relative w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 hover:border-blue-500/50 flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              aria-label="Toggle menu"
             >
-              <Menu className="w-5 h-5" />
-            </button>
+              <motion.span
+                animate={sidebarOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.22 }}
+                className="w-5 h-0.5 rounded-full bg-slate-700 dark:bg-slate-200 block origin-center"
+              />
+              <motion.span
+                animate={sidebarOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+                transition={{ duration: 0.18 }}
+                className="w-5 h-0.5 rounded-full bg-blue-500 block"
+              />
+              <motion.span
+                animate={sidebarOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.22 }}
+                className="w-5 h-0.5 rounded-full bg-slate-700 dark:bg-slate-200 block origin-center"
+              />
+            </motion.button>
+
             <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               {navItems.find((n) => n.id === activeTab)?.label}
             </span>
