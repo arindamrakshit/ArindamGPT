@@ -46,7 +46,7 @@ export const RESUME_DATA = {
   location: "Kolkata, India",
   phone: "+91 8927117355",
   email: "arindam.rakshit2003@gmail.com",
-  linkedinUrl: "", // Provided only when supplied
+  linkedinUrl: "https://www.linkedin.com/in/arindam-rakshit-9830ba259/",
   githubUrl: "https://github.com/arindamrakshit",
   resumePath: "/Arindam_Rakshit_Resume.pdf",
   profilePhoto: "/images/profile.jpg",
