@@ -166,7 +166,7 @@ export default function ChatInterface({
   return (
     <div className="flex flex-col h-full max-w-4xl mx-auto w-full">
       {/* Scrollable Chat Area */}
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6">
+      <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] px-4 sm:px-6 py-6 space-y-6">
         {messages.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
