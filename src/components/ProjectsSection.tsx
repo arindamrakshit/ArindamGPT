@@ -97,26 +97,39 @@ export default function ProjectsSection({ onAskAboutProject }: ProjectsSectionPr
 
               {/* Screenshots Gallery */}
               {project.screenshots.length > 0 && (
-                <div className="pt-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
+                <div className="pt-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3.5">
                     Project Screenshots
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    {project.screenshots.map((shot) => (
-                      <button
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {project.screenshots.map((shot, sIdx) => (
+                      <motion.button
                         key={shot.src}
+                        type="button"
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: sIdx * 0.08 }}
+                        whileHover={{ y: -5, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                         onClick={() => setLightboxImage(shot)}
-                        className="group relative aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 text-left"
+                        className="group relative flex flex-col rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 bg-slate-100 dark:bg-slate-950 text-left shadow-md hover:shadow-xl hover:shadow-blue-500/15 transition-all cursor-pointer"
                       >
-                        <img
-                          src={shot.src}
-                          alt={shot.caption}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                          <ZoomIn className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="relative aspect-video w-full overflow-hidden">
+                          <img
+                            src={shot.src}
+                            alt={shot.caption}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span className="p-3 rounded-full bg-blue-600/90 text-white shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                              <ZoomIn className="w-5 h-5" />
+                            </span>
+                          </div>
                         </div>
-                      </button>
+                        <div className="px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800/80 truncate">
+                          {shot.caption}
+                        </div>
+                      </motion.button>
                     ))}
                   </div>
                 </div>
