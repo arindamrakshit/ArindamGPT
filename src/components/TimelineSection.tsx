@@ -1,0 +1,128 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { Briefcase, GraduationCap, Award, Trophy } from "lucide-react";
+import { RESUME_DATA } from "@/data/resume";
+
+export default function TimelineSection() {
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+      {/* Internships */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <Briefcase className="w-5 h-5 text-blue-500" />
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            Internships
+          </h2>
+        </div>
+
+        <div className="space-y-4 border-l-2 border-slate-200 dark:border-slate-800 ml-2.5 pl-6">
+          {RESUME_DATA.internships.map((intern, idx) => (
+            <motion.div
+              key={intern.company}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.1 }}
+              className="relative p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60"
+            >
+              <span className="absolute -left-[33px] top-6 w-3.5 h-3.5 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#090d16]" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                <h3 className="font-bold text-slate-900 dark:text-white">
+                  {intern.role} — <span className="text-blue-500">{intern.company}</span>
+                </h3>
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {intern.period} • {intern.location}
+                </span>
+              </div>
+              <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                {intern.highlights.map((h, i) => (
+                  <li key={i}>{h}</li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Education */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <GraduationCap className="w-5 h-5 text-indigo-500" />
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            Education
+          </h2>
+        </div>
+
+        <div className="space-y-4 border-l-2 border-slate-200 dark:border-slate-800 ml-2.5 pl-6">
+          {RESUME_DATA.education.map((edu, idx) => (
+            <motion.div
+              key={edu.institution}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.1 }}
+              className="relative p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60"
+            >
+              <span className="absolute -left-[33px] top-6 w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-[#090d16]" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                <h3 className="font-bold text-slate-900 dark:text-white">
+                  {edu.degree}
+                </h3>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 w-fit">
+                  {edu.score}
+                </span>
+              </div>
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                {edu.institution} • {edu.location} ({edu.period})
+              </p>
+              {edu.specialization && (
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                  <strong>Specialization:</strong> {edu.specialization}
+                </p>
+              )}
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <strong>Relevant Coursework:</strong> {edu.coursework}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Certifications & Achievements */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-3">
+          <div className="flex items-center gap-2">
+            <Award className="w-5 h-5 text-emerald-500" />
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              Certifications
+            </h3>
+          </div>
+          <div className="space-y-3">
+            {RESUME_DATA.certifications.map((cert) => (
+              <div key={cert.title} className="text-sm border-b border-slate-100 dark:border-slate-800 pb-2.5 last:border-0 last:pb-0">
+                <p className="font-medium text-slate-900 dark:text-white">{cert.title}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {cert.issuer} • {cert.date}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-3">
+          <div className="flex items-center gap-2">
+            <Trophy className="w-5 h-5 text-amber-500" />
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              Achievements &amp; Activities
+            </h3>
+          </div>
+          <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+            {RESUME_DATA.achievements.map((ach, i) => (
+              <li key={i}>{ach}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  );
+}
