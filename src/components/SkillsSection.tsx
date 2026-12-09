@@ -21,10 +21,13 @@ export default function SkillsSection() {
         {RESUME_DATA.skills.map((group, idx) => (
           <motion.div
             key={group.category}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: idx * 0.05 }}
-            className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-blue-500/40 transition-colors"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, delay: idx * 0.05 }}
+            whileHover={{ y: -3, scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 hover:border-blue-500/40 transition-all"
           >
             <div className="flex items-center gap-2.5 mb-3.5">
               <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">

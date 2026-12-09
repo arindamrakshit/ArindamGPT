@@ -21,10 +21,12 @@ export default function TimelineSection() {
           {RESUME_DATA.internships.map((intern, idx) => (
             <motion.div
               key={intern.company}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.12 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
               whileHover={{ y: -4, scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
               className="relative p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 backdrop-blur-sm hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/10 transition-all"
             >
               <span className="absolute -left-[33px] top-6 w-3.5 h-3.5 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#090d16] animate-pulse shadow-[0_0_10px_rgba(37,99,235,0.7)]" />
@@ -59,10 +61,12 @@ export default function TimelineSection() {
           {RESUME_DATA.education.map((edu, idx) => (
             <motion.div
               key={edu.institution}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.12 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
               whileHover={{ y: -4, scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
               className="relative p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 backdrop-blur-sm hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/10 transition-all"
             >
               <span className="absolute -left-[33px] top-6 w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-[#090d16] animate-pulse shadow-[0_0_10px_rgba(99,102,241,0.7)]" />
@@ -94,9 +98,11 @@ export default function TimelineSection() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <motion.section
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
           whileHover={{ y: -4, scale: 1.01 }}
+          whileTap={{ scale: 0.98 }}
           className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 backdrop-blur-sm hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/10 transition-all space-y-3"
         >
           <div className="flex items-center gap-2">
@@ -126,9 +132,11 @@ export default function TimelineSection() {
 
         <motion.section
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.4, delay: 0.15 }}
           whileHover={{ y: -4, scale: 1.01 }}
+          whileTap={{ scale: 0.98 }}
           className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 backdrop-blur-sm hover:border-amber-500/50 hover:shadow-lg hover:shadow-amber-500/10 transition-all space-y-3"
         >
           <div className="flex items-center gap-2">

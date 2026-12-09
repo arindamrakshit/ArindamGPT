@@ -107,10 +107,11 @@ export default function ProjectsSection({ onAskAboutProject }: ProjectsSectionPr
                         key={shot.src}
                         type="button"
                         initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.35, delay: sIdx * 0.08 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.35, delay: sIdx * 0.06 }}
                         whileHover={{ y: -5, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                        whileTap={{ scale: 0.97 }}
                         onClick={() => setLightboxImage(shot)}
                         className="group relative flex flex-col rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 bg-slate-100 dark:bg-slate-950 text-left shadow-md hover:shadow-xl hover:shadow-blue-500/15 transition-all cursor-pointer"
                       >

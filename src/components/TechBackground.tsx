@@ -208,7 +208,7 @@ export default function TechBackground() {
             width: logo.size,
             height: logo.size,
           }}
-          className="absolute drop-shadow-[0_0_14px_rgba(59,130,246,0.35)] saturate-150"
+          className="absolute will-change-transform scale-75 sm:scale-100 drop-shadow-[0_0_14px_rgba(59,130,246,0.35)] saturate-150"
         >
           {logo.renderSvg()}
         </motion.div>
