@@ -336,30 +336,38 @@ export default function HomePage() {
         {/* Top Bar */}
         <header className="h-14 shrink-0 border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-6 flex items-center justify-between bg-white/80 dark:bg-[#090d16]/80 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            {/* Animated 3-Line Hamburger Menu Button */}
+            {/* Unique Recruiter-Catching Animated Menu Pill */}
             <motion.button
               type="button"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
+              whileHover={{ scale: 1.05, y: -1 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => setSidebarOpen((prev) => !prev)}
-              className="relative w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 hover:border-blue-500/50 flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              aria-label="Toggle menu"
+              className="group relative flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-blue-600/15 via-indigo-600/15 to-purple-600/15 border border-blue-500/40 hover:border-blue-400 shadow-sm shadow-blue-500/15 hover:shadow-md hover:shadow-blue-500/30 transition-all cursor-pointer"
+              aria-label="Toggle navigation menu"
             >
-              <motion.span
-                animate={sidebarOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.22 }}
-                className="w-5 h-0.5 rounded-full bg-slate-700 dark:bg-slate-200 block origin-center"
-              />
-              <motion.span
-                animate={sidebarOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-                transition={{ duration: 0.18 }}
-                className="w-5 h-0.5 rounded-full bg-blue-500 block"
-              />
-              <motion.span
-                animate={sidebarOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.22 }}
-                className="w-5 h-0.5 rounded-full bg-slate-700 dark:bg-slate-200 block origin-center"
-              />
+              <span className="relative flex flex-col items-start justify-center gap-1 w-4">
+                <motion.span
+                  animate={sidebarOpen ? { rotate: 45, y: 6, width: "16px" } : { rotate: 0, y: 0, width: "16px" }}
+                  transition={{ duration: 0.22 }}
+                  className="h-0.5 rounded-full bg-blue-500 block origin-center"
+                />
+                <motion.span
+                  animate={sidebarOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1, width: "11px" }}
+                  transition={{ duration: 0.18 }}
+                  className="h-0.5 rounded-full bg-cyan-400 block group-hover:w-4 transition-all"
+                />
+                <motion.span
+                  animate={sidebarOpen ? { rotate: -45, y: -6, width: "16px" } : { rotate: 0, y: 0, width: "14px" }}
+                  transition={{ duration: 0.22 }}
+                  className="h-0.5 rounded-full bg-purple-500 block origin-center"
+                />
+              </span>
+              <span className="text-xs font-semibold tracking-wide bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-500 dark:from-blue-400 dark:via-cyan-300 dark:to-purple-400 bg-clip-text text-transparent">
+                {sidebarOpen ? "Close" : "Explore"}
+              </span>
+              {!sidebarOpen && (
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+              )}
             </motion.button>
 
             <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
